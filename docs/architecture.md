@@ -112,8 +112,9 @@ seed when one is not supplied.
 `backend/src/services/game-factory.ts` contains the scenario-driven
 `createState(definition, seed)` and `buildView(definition, state)` functions.
 The player view is intentionally whitelisted and follows the
-[Game API contract](./04-api-contract.md); routes and engine wiring remain
-separate.
+[Game API contract](./04-api-contract.md). `backend/src/services/engine.ts`
+wires these functions, the seeded die and the action rules to the scenario of
+`backend/src/services/scenario.ts`; the routes only receive this engine.
 
 ### Database
 
