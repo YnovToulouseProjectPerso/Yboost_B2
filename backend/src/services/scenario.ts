@@ -14,7 +14,7 @@ export const scenario: GameDefinition & AccuseDefinition & SummaryDefinition & M
     { id: 'cellar', name: 'Cave', description: 'Un escalier humide descend dans l’obscurité.', adjacent: ['cuisine'], requiredKey: null, searchClues: [], suspects: [] },
     { id: 'couloir', name: 'Couloir des chambres', description: 'Une enfilade de portes closes sous un plafond bas.', adjacent: ['hall', 'office'], requiredKey: null, searchClues: [], suspects: [] },
     { id: 'office', name: 'Bureau d’Armand', description: 'Des registres s’empilent sur une table de chêne.', adjacent: ['couloir'], requiredKey: 'key_office', searchClues: ['i_lettre'], suspects: [] },
-    { id: 'ecurie', name: 'Écurie', description: 'Les chevaux piaffent dans la paille froide.', adjacent: ['hall'], requiredKey: null, searchClues: [], suspects: [] },
+    { id: 'ecurie', name: 'Écurie', description: 'Les chevaux piaffent dans la paille froide.', adjacent: ['hall'], requiredKey: null, searchClues: ['i_cle'], suspects: [] },
   ],
   suspects: [
     { id: 's_marchand', name: 'Le marchand', role: 'Voyageur de passage' },
@@ -24,6 +24,7 @@ export const scenario: GameDefinition & AccuseDefinition & SummaryDefinition & M
     { id: 'i_gant', title: 'Gant taché de cire', text: 'Un gant de cuir fin, maculé de cire rouge.', source: 'search', location: 'cuisine', evidenceAgainst: 's_marchand' },
     { id: 'i_lettre', title: 'Lettre de créance déchirée', text: 'Une reconnaissance de dette, déchirée en deux.', source: 'search', location: 'office', evidenceAgainst: 's_marchand' },
     { id: 'i_bougie', title: 'Bougie éteinte', text: 'Une bougie soufflée, la mèche encore tiède.', source: 'search', location: 'hall', evidenceAgainst: null },
+    { id: 'i_cle', title: 'Clé dans la paille', text: 'Une clé de fer, à moitié enfouie dans la paille.', source: 'search', location: 'ecurie', evidenceAgainst: null, givenItem: 'key_office' },
   ],
   items: [{ id: 'key_office', name: 'Clé du bureau' }],
   solution: {
