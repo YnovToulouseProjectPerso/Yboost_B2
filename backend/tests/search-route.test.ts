@@ -78,6 +78,14 @@ describe('POST /api/games/:gameId/search', () => {
     expect(games.get(gameId)).toEqual(before);
   });
 
+  test('shows a room with nothing to find as fully searched', async () => {
+    const { app, gameId } = await setup(1, { currentRoom: 'cellar' });
+
+    const game = (await app.inject({ method: 'GET', url: `/api/games/${gameId}` })).json();
+
+    expect(game.currentRoom).toMatchObject({ id: 'cellar', fullySearched: true });
+  });
+
   test('refuses a wrong version with 409 STALE_VERSION and the unchanged state', async () => {
     const { app, games, gameId } = await setup(1);
     const before = structuredClone(games.get(gameId));
