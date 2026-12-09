@@ -31,7 +31,7 @@ describe('POST /api/games', () => {
     expect(response.json().seed).toBe(421337);
   });
 
-  test.each([{ seed: 'abc' }, { seed: 0 }, { seed: 1.5 }])('rejects an invalid seed %o', async (payload) => {
+  test.each([{ seed: 'abc' }, { seed: 0 }, { seed: 1.5 }, { seed: 2 ** 53 }])('rejects an invalid seed %o', async (payload) => {
     const { app, games } = setup();
 
     const response = await app.inject({ method: 'POST', url: '/api/games', payload });

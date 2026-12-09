@@ -4,11 +4,11 @@ import { actionBody, actionResponses } from '../src/schemas/game.ts';
 import { DomainError } from '../src/services/domain-error.ts';
 import type { Engine } from '../src/services/game.ts';
 import type { GameStore } from '../src/services/game-store.ts';
-import { provisionalEngine } from '../src/services/provisional-engine.ts';
+import { engine } from '../src/services/engine.ts';
 import { runAction } from '../src/services/run-action.ts';
 
 const fakeEngine: Engine = {
-  ...provisionalEngine,
+  ...engine,
   createDie: (_seed, start) => {
     let position = start;
     return {
@@ -26,6 +26,12 @@ const fakeEngine: Engine = {
     if (action.type === 'move' && action.roomId === 'bug') {
       state.notebook.push('corrupted');
       throw new Error('engine bug');
+    }
+    if (action.type === 'move' && action.roomId === 'unknown-clue') {
+      return {
+        state: { ...state, version: state.version + 1, notebook: ['i_absent'] },
+        event: { type: 'movement', result: null, text: 'Vous avancez.' },
+      };
     }
     die();
     return {
@@ -103,6 +109,16 @@ describe('running an action', () => {
     const before = structuredClone(games.get(gameId));
 
     const response = await play({ version: 0, roomId: 'bug' });
+
+    expect(response.statusCode).toBe(500);
+    expect(response.json().error.code).toBe('INTERNAL_ERROR');
+    expect(games.get(gameId)).toEqual(before);
+  });
+
+  test('keeps the state unchanged when the new state cannot be shown', async () => {
+    const before = structuredClone(games.get(gameId));
+
+    const response = await play({ version: 0, roomId: 'unknown-clue' });
 
     expect(response.statusCode).toBe(500);
     expect(response.json().error.code).toBe('INTERNAL_ERROR');

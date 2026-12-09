@@ -17,7 +17,7 @@ const gameRoutes: FastifyPluginAsync<{ engine: Engine; games: GameStore }> = asy
       schema: {
         tags: ['games'],
         summary: 'Créer une partie',
-        body: { type: 'object', properties: { seed: { type: 'integer', minimum: 1 } } },
+        body: { type: 'object', properties: { seed: { type: 'integer', minimum: 1, maximum: Number.MAX_SAFE_INTEGER } } },
         response: { 201: gameResponse, 400: errorResponse },
       },
       preValidation: async (request) => {
