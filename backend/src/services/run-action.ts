@@ -20,8 +20,10 @@ export function runAction(
     const result = engine.applyAction(structuredClone(state), action, die);
     const next = { ...result.state, dieState: position() };
 
+    // The view can reject a broken state: build it before storing so that the game stays playable
+    const game = engine.buildView(next);
     games.set(gameId, next);
-    return { event: result.event, game: engine.buildView(next) };
+    return { event: result.event, game };
   } catch (error) {
     if (error instanceof DomainError) {
       error.game = engine.buildView(state);
