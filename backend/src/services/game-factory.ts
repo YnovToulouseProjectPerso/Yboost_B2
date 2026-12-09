@@ -138,7 +138,7 @@ export function buildView(definition: GameDefinition, state: GameState): Game {
       id: currentRoom.id,
       name: currentRoom.name,
       description: currentRoom.description,
-      fullySearched: search !== undefined && search.found >= cluesInRoom,
+      fullySearched: (search?.found ?? 0) >= cluesInRoom,
     },
     adjacentRooms: currentRoom.adjacent.map((roomId) => {
       const room = roomById(definition, roomId);

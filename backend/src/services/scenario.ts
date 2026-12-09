@@ -1,19 +1,20 @@
 import type { AccuseDefinition } from './accuse.ts';
 import type { GameDefinition } from './game-factory.ts';
 import type { MoveDefinition } from './move.ts';
+import type { SearchDefinition } from './search.ts';
 import type { SummaryDefinition } from './summary.ts';
 
 // Provisional definition until the real scenario is loaded (#16, #21): replace this module, not its users
-export const scenario: GameDefinition & AccuseDefinition & SummaryDefinition & MoveDefinition = {
-  rules: { initialActions: 12, startRoom: 'hall', startTime: '1h00' },
+export const scenario: GameDefinition & AccuseDefinition & SummaryDefinition & MoveDefinition & SearchDefinition = {
+  rules: { initialActions: 12, startRoom: 'hall', startTime: '1h00', dieThreshold: 3 },
   introduction: '1h00. Un cri traverse l’auberge…',
   rooms: [
-    { id: 'hall', name: 'Salle commune', description: 'Le feu crépite encore dans la cheminée.', adjacent: ['cuisine', 'couloir', 'ecurie'], requiredKey: null, suspects: ['s_marchand'] },
-    { id: 'cuisine', name: 'Cuisine', description: 'Une cuisine encore tiède, odeur de vin épicé.', adjacent: ['hall', 'cellar'], requiredKey: null, suspects: ['s_servante'] },
-    { id: 'cellar', name: 'Cave', description: 'Un escalier humide descend dans l’obscurité.', adjacent: ['cuisine'], requiredKey: null, suspects: [] },
-    { id: 'couloir', name: 'Couloir des chambres', description: 'Une enfilade de portes closes sous un plafond bas.', adjacent: ['hall', 'office'], requiredKey: null, suspects: [] },
-    { id: 'office', name: 'Bureau d’Armand', description: 'Des registres s’empilent sur une table de chêne.', adjacent: ['couloir'], requiredKey: 'key_office', suspects: [] },
-    { id: 'ecurie', name: 'Écurie', description: 'Les chevaux piaffent dans la paille froide.', adjacent: ['hall'], requiredKey: null, suspects: [] },
+    { id: 'hall', name: 'Salle commune', description: 'Le feu crépite encore dans la cheminée.', adjacent: ['cuisine', 'couloir', 'ecurie'], requiredKey: null, searchClues: ['i_bougie'], suspects: ['s_marchand'] },
+    { id: 'cuisine', name: 'Cuisine', description: 'Une cuisine encore tiède, odeur de vin épicé.', adjacent: ['hall', 'cellar'], requiredKey: null, searchClues: ['i_gant'], suspects: ['s_servante'] },
+    { id: 'cellar', name: 'Cave', description: 'Un escalier humide descend dans l’obscurité.', adjacent: ['cuisine'], requiredKey: null, searchClues: [], suspects: [] },
+    { id: 'couloir', name: 'Couloir des chambres', description: 'Une enfilade de portes closes sous un plafond bas.', adjacent: ['hall', 'office'], requiredKey: null, searchClues: [], suspects: [] },
+    { id: 'office', name: 'Bureau d’Armand', description: 'Des registres s’empilent sur une table de chêne.', adjacent: ['couloir'], requiredKey: 'key_office', searchClues: ['i_lettre'], suspects: [] },
+    { id: 'ecurie', name: 'Écurie', description: 'Les chevaux piaffent dans la paille froide.', adjacent: ['hall'], requiredKey: null, searchClues: [], suspects: [] },
   ],
   suspects: [
     { id: 's_marchand', name: 'Le marchand', role: 'Voyageur de passage' },
