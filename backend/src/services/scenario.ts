@@ -24,7 +24,7 @@ export const scenario: GameDefinition & AccuseDefinition & SummaryDefinition & M
     { id: 'i_gant', title: 'Gant taché de cire', text: 'Un gant de cuir fin, maculé de cire rouge.', source: 'search', location: 'cuisine', evidenceAgainst: 's_marchand' },
     { id: 'i_lettre', title: 'Lettre de créance déchirée', text: 'Une reconnaissance de dette, déchirée en deux.', source: 'search', location: 'office', evidenceAgainst: 's_marchand' },
     { id: 'i_bougie', title: 'Bougie éteinte', text: 'Une bougie soufflée, la mèche encore tiède.', source: 'search', location: 'hall', evidenceAgainst: null },
-    { id: 'i_cle', title: 'Clé sous la selle', text: 'Une clé de laiton glissée sous une selle, avec une étiquette : Bureau.', source: 'search', location: 'ecurie', evidenceAgainst: null, givenItem: 'key_office' },
+    { id: 'i_cle', title: 'Clé dans la paille', text: 'Une clé de fer, à moitié enfouie dans la paille.', source: 'search', location: 'ecurie', evidenceAgainst: null, givenItem: 'key_office' },
   ],
   items: [{ id: 'key_office', name: 'Clé du bureau' }],
   solution: {

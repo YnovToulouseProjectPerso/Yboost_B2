@@ -9,7 +9,8 @@ const worstDiceEngine: Engine = {
   createDie: (_seed, position) => ({ die: () => 1, position: () => position }),
 };
 
-// The shortest path of the provisional scenario: key in the stable, glove in the kitchen, letter in the office
+// The shortest path of the provisional scenario: key in the stable, glove in the kitchen, letter in the office.
+// With the worst dice it takes exactly the 12 actions of the game.
 const route: ({ move: string } | { search: true })[] = [
   { move: 'ecurie' }, { search: true },
   { move: 'hall' }, { move: 'cuisine' }, { search: true },
