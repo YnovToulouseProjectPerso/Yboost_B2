@@ -112,6 +112,16 @@ describe('POST /api/games/:gameId/search', () => {
     expect(games.get(gameId)).toEqual(before);
   });
 
+  // Same as the move route: Fastify's default Ajv options strip the fields that additionalProperties: false does not allow
+  test('ignores an extra field instead of passing it to the engine', async () => {
+    const { app, gameId } = await setup(1);
+
+    const response = await search(app, gameId, { version: 0, remainingActions: 99 });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.json().game.remainingActions).toBe(11);
+  });
+
   test('returns 404 GAME_NOT_FOUND for an unknown game', async () => {
     const { app } = await setup(1);
 
