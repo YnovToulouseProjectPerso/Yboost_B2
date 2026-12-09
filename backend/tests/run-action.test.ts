@@ -4,11 +4,11 @@ import { actionBody, actionResponses } from '../src/schemas/game.ts';
 import { DomainError } from '../src/services/domain-error.ts';
 import type { Engine } from '../src/services/game.ts';
 import type { GameStore } from '../src/services/game-store.ts';
-import { provisionalEngine } from '../src/services/provisional-engine.ts';
+import { engine } from '../src/services/engine.ts';
 import { runAction } from '../src/services/run-action.ts';
 
 const fakeEngine: Engine = {
-  ...provisionalEngine,
+  ...engine,
   createDie: (_seed, start) => {
     let position = start;
     return {

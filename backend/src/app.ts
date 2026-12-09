@@ -8,7 +8,7 @@ import healthRoutes from './routes/health.ts';
 import moveRoutes from './routes/move.ts';
 import type { Engine } from './services/game.ts';
 import type { GameStore } from './services/game-store.ts';
-import { provisionalEngine } from './services/provisional-engine.ts';
+import { engine as gameEngine } from './services/engine.ts';
 
 type AppOptions = {
   frontendOrigin?: string;
@@ -20,7 +20,7 @@ type AppOptions = {
 export function buildApp({
   frontendOrigin = 'http://localhost:5173',
   logger = true,
-  engine = provisionalEngine,
+  engine = gameEngine,
   games = new Map(),
 }: AppOptions = {}) {
   const app = Fastify({ logger });
