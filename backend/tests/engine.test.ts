@@ -39,6 +39,17 @@ describe('game engine', () => {
     expect(game.suspects).toHaveLength(scenario.suspects.length);
   });
 
+  test.each(scenario.rooms.map(({ id }) => id))('shows the room %s with every clue and item', (roomId) => {
+    const state = {
+      ...engine.createState(1),
+      currentRoom: roomId,
+      notebook: scenario.clues.map(({ id }) => id),
+      items: scenario.items.map(({ id }) => id),
+    };
+
+    expect(engine.buildView(state).currentRoom.id).toBe(roomId);
+  });
+
   test('never reveals the culprit nor which clues are evidence', async () => {
     const games: GameStore = new Map();
     const app = buildApp({ logger: false, games });
